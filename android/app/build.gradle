@@ -1,0 +1,38 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.cmamy232.tennohub"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.cmamy232.tennohub"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+}
+
+def webAppRoot = rootProject.projectDir.parentFile
+def generatedWebAssets = layout.buildDirectory.dir("generated/assets/tennoHub")
+
+tasks.register("prepareTennoHubAssets", Sync) {
+    from(webAppRoot) {
+        include "index.html", "manifest.webmanifest", "service-worker.js"
+    }
+    from(webAppRoot) {
+        include "icons/**"
+    }
+    into(generatedWebAssets)
+}
+
+android.sourceSets.main.assets.srcDir(generatedWebAssets)
+tasks.named("preBuild").configure {
+    dependsOn("prepareTennoHubAssets")
+}
