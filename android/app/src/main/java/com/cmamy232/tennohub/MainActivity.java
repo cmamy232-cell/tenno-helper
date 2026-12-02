@@ -78,7 +78,7 @@ public final class MainActivity extends Activity {
             @Override
             public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
                 handler.cancel();
-                if(isRemoteAppUrl(error.getUrl())) loadBundledApp();
+                if(isRemoteAppUrl(Uri.parse(error.getUrl()))) loadBundledApp();
             }
         });
         setContentView(webView);
